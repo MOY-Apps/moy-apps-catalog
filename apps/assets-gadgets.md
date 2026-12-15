@@ -23,7 +23,7 @@ Assets Gadgets is a Jira Cloud app that shows Jira Assets data as dashboard gadg
 
 ## Features
 
-- **16 dashboard gadgets:** pie, donut, bar, horizontal bar and two stacked charts, AQL counter, assets statistics, results table, date vs date, expiring soon, licence seats, data quality, trend over time, value / TCO and My Assets.
+- **17 dashboard gadgets:** pie, donut, bar, horizontal bar and two stacked charts, AQL counter, assets statistics, results table, date vs date, expiring soon, licence seats, data quality, trend over time, value / TCO, asset timeline and My Assets.
 - **Asset Manager:** basic and AQL search, saved filters with viewers and editors, CSV export.
 - **My Assets:** a personal view in Jira, on the customer portal and on dashboards. People can raise a request about an asset from it.
 - **My Assets Assistant:** a Rovo agent that answers questions about the assets of the person asking. It is part of this app and needs Rovo on the site.
