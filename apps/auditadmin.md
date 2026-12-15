@@ -36,19 +36,27 @@ AuditAdmin shows who has access to what in Jira: global permissions, project per
 
 ### Run a quarterly access review
 
-Open **By Project Permission**, choose **Administer Projects**, load the projects and export the CSV. Repeat in **By Global Permission** for **Administer Jira**. Send each project owner their rows and ask them to confirm.
+Open **By Project Permission**, choose **Administer Projects**, click **Load Projects** and then **Export CSV**. Repeat in **By Global Permission** with **Administer Jira** and **Load Global Permissions**. Send each project owner their rows and ask them to confirm. Full walk-through: [run a Jira access review](../use-cases/jira-access-review.md).
+
+### Find out who can administer Jira
+
+Open **By Global Permission**, pick **Administer Jira** and click **Load Global Permissions**. The result lists the users, groups and apps that hold it. Do the same for **Make bulk changes**. Export the CSV to keep the state of the day.
 
 ### Check a person who changes teams or leaves
 
-Open **By User**, select the person and load the audit. You see groups, direct roles and roles that come from groups on one page.
+Open **By User**, click **Select user** and click **Load User Audit**. You see groups, projects, **Direct Roles**, **Group Roles (with groups)** and **Work Item Security Access** on one page. Details: [show which projects a user can access](../use-cases/show-which-jira-projects-a-user-can-access.md).
 
 ### Check a group before you delete it
 
-Open **By Group**, find the group and load the audit. It shows the members, the projects and the security levels. Check filters, dashboards and automation rules separately.
+Open **By Group**, use **Search Groups** and click **Load Group Audit**. It shows the members with their active or inactive status, the projects and the security levels. Check filters, dashboards and automation rules separately. More: [find where a group is used](../use-cases/find-where-a-jira-group-is-used.md).
 
-### Clean up project roles
+### Export the members of a project with their roles
 
-Open **Project Roles**, pick a project and tick **Expand groups to show individual members**. Roles that the permission scheme does not use are marked.
+Open **Project Roles**, pick the project, tick **Expand groups to show individual members** and click **Load Role Assignments**, then **Export CSV**. Tick **Only show roles used in the permission scheme** to hide roles that grant nothing. See [export project members with their roles](../use-cases/export-jira-project-members-and-roles.md).
+
+### Let an auditor look without admin rights
+
+Open **Manage Apps**, find AuditAdmin for Jira, click **Configure**, use **Select users** and **Save**. The selected person opens the app from the Jira **Apps** menu and needs no Jira admin permission.
 
 ## Ready to use
 
@@ -78,11 +86,15 @@ labels = confidential AND level IS EMPTY
 
 - You want to know why one person can or cannot see one issue. Use the **Permission Helper** in Jira.
 - You need a list of users with their groups. An organization admin can export it in Atlassian Administration.
+- You want the project roles of one user. In Atlassian Administration, open the user and choose **View Jira space roles**. It shows roles, not permissions.
 
 ## FAQ
 
 **Can AuditAdmin change permissions?**
 No. It shows and exports them. You make the change in Jira.
+
+**Does it export to a file?**
+Yes. Each tab has **Export CSV** and **Export JSON**. **By User** also has **Export Work Item Security CSV** and **JSON**.
 
 **Can an auditor use it without being a Jira admin?**
 Yes. An admin selects the person under **Configure**.
@@ -92,7 +104,10 @@ Yes, with the names of the groups.
 
 ## Related guides
 
-- [Use case: run a Jira access review](../use-cases/jira-access-review.md)
+- [Run a Jira access review](../use-cases/jira-access-review.md)
+- [Show which projects a user can access](../use-cases/show-which-jira-projects-a-user-can-access.md)
+- [Find where a Jira group is used before you delete it](../use-cases/find-where-a-jira-group-is-used.md)
+- [Export project members with their roles](../use-cases/export-jira-project-members-and-roles.md)
 - [Find filters and dashboards shared with everyone](https://moy-apps.com/blog/jira-filters-dashboards-shared-with-everyone-fix-sharing?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 - [Who changed a scheme, owner or project lead?](https://moy-apps.com/blog/jira-audit-who-changed-schemes-owners-project-lead?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 

@@ -34,19 +34,39 @@ Portal Suite shows customers how much time is left on their request, shows devel
 
 ### Answer "when?" before the customer asks
 
-In the project settings open **Apps > Public SLA**, switch on **Show on portal** for the SLA and choose how to show the time. The customer sees it on the request page.
+In the project settings open **Apps > Public SLA**, switch on **Show on portal** for the SLA and choose how to show the time. The customer opens the request from **My requests** and sees a card with the status (On track, At risk, Paused, Breached or Met), the progress and the time. **Refresh SLA** updates it. New SLAs stay hidden until you switch them on. Step by step: [show SLAs on the customer portal](../use-cases/show-sla-to-customers.md).
+
+![Customer portal request page with an SLA panel showing Time to first response and Time to resolution, both On track](../images/portal-suite/portal-suite-public-sla.png)
+*The customer sees the SLA cards on their own request.*
 
 ### Show the SLA only to customers who have one
 
-Enter a JQL condition for the SLA. Requests that do not match show no SLA.
+Enter a JQL condition in **JQL condition to show on portal**, for example `priority in (High, Highest)`. Requests that do not match show no card for that SLA. An invalid JQL cannot be saved.
+
+### Choose how the time is shown
+
+Per SLA, **Portal display** offers absolute dates, a due-date style, time remaining or elapsed, or the format of your JSM SLA settings. A contract that promises a date reads better as a date. A target of four hours reads better as time remaining.
 
 ### Show developers the customer deadline
 
-Switch on **Show on linked issues** and choose the link types. The bug now shows **Linked SLA**.
+Switch on **Show on linked issues**, click **Configure...** and set **Link scope**: all link types, children, parents or **Specific link types**. The bug, story or task then shows **Linked SLA**, with the worst status first. People need no JSM agent licence, but they need **Browse projects** on both work items. More: [show the customer SLA on a linked work item](../use-cases/show-linked-sla-to-developers.md).
+
+![Jira work item with a Linked SLA panel listing request DEMO-23 with Time to first response and Time to resolution on track](../images/portal-suite/portal-suite-linked-sla.png)
+*The customer SLA on the work item the developer has open.*
 
 ### Let customers correct a request
 
-Add fields to **Editable fields**. Customers use **Edit request** on the portal.
+Add fields to **Editable fields**, enable them and click **Save**. Customers use **Edit request** on the portal instead of writing a comment. Details: [let customers edit their portal request](../use-cases/let-customers-edit-their-portal-request.md).
+
+![Edit request dialog on the portal with summary, description, priority, labels and due date](../images/portal-suite/portal-suite-portal-edit.png)
+*Customers change only the fields the admin has enabled.*
+
+### Keep a trail of customer edits
+
+Under **Editable fields**, the **Audit comment** switch adds an internal comment on every portal edit, so agents see what changed. An admin can also narrow a field by JQL or by user group.
+
+![Public SLA project settings with the SLA table, the Editable fields list and the Audit comment switch](../images/portal-suite/portal-suite-settings.png)
+*One settings page: SLAs, display format, editable fields, audit comment.*
 
 ## Ready to use
 
@@ -75,6 +95,7 @@ Add fields to **Editable fields**. Customers use **Edit request** on the portal.
 
 - You are on Jira Service Management Premium or Enterprise and want a simple time target. Atlassian offers [support timelines in the portal](https://support.atlassian.com/jira-service-management-cloud/docs/support-timelines-in-the-portal/).
 - Only agents need the SLA. Jira shows it on the request.
+- Customers only need to change a field now and then. A JSM form linked to Jira fields can stay open for edits, as [Atlassian describes](https://support.atlassian.com/jira/kb/how-to-allow-customers-to-edit-the-jira-fields-of-their-portal-request-using-forms/).
 
 ## FAQ
 
@@ -91,5 +112,7 @@ Yes, with a JQL condition.
 
 - [Portal Suite Extension 3.0](https://moy-apps.com/blog/portal-suite-extension-3-0?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 - [Use case: show SLAs to customers](../use-cases/show-sla-to-customers.md)
+- [Use case: show the customer SLA on a linked work item](../use-cases/show-linked-sla-to-developers.md)
+- [Use case: let customers edit their portal request](../use-cases/let-customers-edit-their-portal-request.md)
 
 MOY Apps makes this app. Questions: [support portal](https://moy-apps.atlassian.net/servicedesk/customer/portal/2). Need something the app does not do? We also build [custom Atlassian apps](../services/custom-development.md). Atlassian, Jira and Confluence are trademarks of Atlassian.

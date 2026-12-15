@@ -39,19 +39,45 @@ Bulker changes many Jira projects at once. It copies a project's configuration t
 
 ### Make existing projects match a reference project
 
-Open **Copy Space Config**, choose the source and the targets, then select **Link the same scheme** or **Clone, then link** for each scheme type. Click **Preview changes**, review the status mapping and apply.
+Open **Copy Space Config**, choose the source and the targets, then select **Link the same scheme** or **Clone, then link** for each scheme type. Click **Preview changes**, review the status mapping and apply. Link when projects must stay identical, clone when they may drift later.
+
+![Bulker Copy Space Config tab with a source project, three target projects and a table with Skip, Link and Clone per scheme type](../images/bulker/copy-config.png)
+*Source, targets and one decision per scheme type.*
 
 ### Roll out a new permission scheme
 
-Open **Space Schemes**, select the projects, choose **Permission schemes** and the new scheme, then **Assign Scheme**. Try it on one project first, because this tab has no preview.
+Open **Space Schemes**, select the projects, choose **Permission schemes** and the new scheme, then **Assign Scheme**. You get one result line per project. Try it on one project first, because this tab has no preview.
+
+![Bulker Space Schemes tab with five spaces selected, a scheme type chosen and a new scheme in the dropdown](../images/bulker/space-schemes.png)
+*Several projects, one scheme type, one new scheme.*
 
 ### Hand over the work of someone who left
 
-In **Filters Manager**, sort by owner, tick the filters and use **Change Owner**. Repeat in **Dashboards Manager**. Then filter by the old lead in **Project Lead Manager** and set the new one.
+In **Filters Manager**, sort by owner, tick the filters and use **Change Owner**. Repeat in **Dashboards Manager**. Then filter by the old lead in **Project Lead Manager**, click **Select All by Lead** and set the new one. Note the old owners first: the log names the new owner only.
+
+![Change Filter Owner dialog in Bulker with a new owner picked for five selected filters](../images/bulker/change-filter-owner.png)
+*One new owner for every selected filter.*
 
 ### Give a team the same role in many projects
 
-Open **Bulk Add Users/Groups**, select the projects and the role, search for the people or groups and click **Add**.
+Open **Bulk Add Users/Groups**, select the projects and one role, search for the people or groups and click **Add**. You get one line per user or group per project. The tab only adds; it does not remove anyone.
+
+![Bulker Bulk Add Users/Groups tab with three projects, the Collaborator role and a group picked](../images/bulker/bulk-add-users.png)
+*Projects, one role, and the people to add.*
+
+### Bring scheme, screen and filter names in line with a convention
+
+Open **Rename**, choose the object type and set a **Naming policy** such as `{key}: *`. Bulker counts the names that are off policy. Select them, build a rule from the policy, check the preview and click **Rename N**. Undo covers the last three runs per type for 30 days.
+
+![Rename preview in Bulker for four filters with their current names and the new names with a SUP prefix](../images/bulker/rename-preview.png)
+*Current name and new name, nothing changes until you confirm.*
+
+### Archive projects nobody uses
+
+Open **Archive/Unarchive Spaces**, leave **Action** on **Archive Spaces**, pick the projects and click **Submit**. Each project gets its own result line. Archiving needs Jira Premium or Enterprise; on other plans Jira refuses and Bulker shows the error. Switch **Action** to unarchive to bring projects back.
+
+![Bulker Archive/Unarchive Spaces tab with three projects picked for archiving](../images/bulker/archive-spaces.png)
+*Pick the projects, click Submit, read one line per project.*
 
 ## Ready to use
 
@@ -96,7 +122,10 @@ Not their fields. When a workflow scheme changes, issues move to the statuses in
 Yes for the last five configuration copies, and for renames within 30 days. Statuses that were migrated are not restored.
 
 **Does it work with team-managed projects?**
-Archiving and schemes are for company-managed projects.
+Archiving, schemes and role changes are for company-managed projects.
+
+**Do I need a special Jira plan?**
+Archiving projects needs Jira Premium or Enterprise.
 
 ## Related guides
 
@@ -105,5 +134,10 @@ Archiving and schemes are for company-managed projects.
 - [Bulk change filter owners and sharing](https://moy-apps.com/blog/how-to-bulk-change-jira-filter-owner-and-sharing?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 - [Offboarding checklist for Jira admins](https://moy-apps.com/blog/jira-user-left-company-offboarding-admin-checklist?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 - [Use case: change one scheme in many projects](../use-cases/bulk-change-jira-schemes.md)
+- [Use case: copy a project configuration to existing projects](../use-cases/copy-jira-project-configuration-to-existing-projects.md)
+- [Use case: change a workflow scheme with status mapping](../use-cases/change-jira-workflow-scheme-with-status-mapping.md)
+- [Use case: hand over a leaver's filters, dashboards and project leads](../use-cases/jira-offboarding-filters-dashboards-project-lead.md)
+- [Use case: change the project lead in many projects](../use-cases/change-project-lead-in-many-jira-projects.md)
+- [Use case: bulk rename schemes, screens and filters](../use-cases/bulk-rename-jira-schemes-with-a-naming-rule.md)
 
 MOY Apps makes this app. Questions: [support portal](https://moy-apps.atlassian.net/servicedesk/customer/portal/2). Need something the app does not do? We also build [custom Atlassian apps](../services/custom-development.md). Atlassian, Jira and Confluence are trademarks of Atlassian.

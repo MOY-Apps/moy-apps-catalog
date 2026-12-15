@@ -13,11 +13,19 @@ This is fine for a small site. With fifty projects it takes days.
 
 ## With AuditAdmin
 
-1. Open **By Global Permission**, choose **Administer Jira** and export the CSV.
-2. Open **By Project Permission**, choose **Administer Projects** and export the CSV.
-3. Open **By Group** for groups with a lot of access.
-4. Send each project owner their part of the list and ask: is this still needed?
-5. Make the changes in Jira and export again as evidence.
+1. A Jira admin opens **Manage Apps > AuditAdmin for Jira > Configure**, adds the reviewer under **Select users** and clicks **Save**. The reviewer then needs no Jira admin rights.
+2. Open **By Global Permission**, choose **Administer Jira**, click **Load Global Permissions** and then **Export CSV**.
+3. Open **By Project Permission**, choose **Administer Projects**, click **Load Projects** and then **Export CSV**. The result shows every project with its **Users with Permission** and **Groups with Permission**.
+4. Open **By Group** (**Search Groups**, **Load Group Audit**) for groups with a lot of access. Members show as active or inactive.
+5. Open **Project Roles** for the projects with sensitive data and tick **Only show roles used in the permission scheme**.
+6. Send each project owner their part of the list and ask: is this still needed?
+7. Make the changes in Jira and export again as evidence.
+
+Review table for the answers:
+
+| Project | Person or group | Permission | Still needed? | Decided by | Date |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
 ## Tips
 
@@ -28,6 +36,9 @@ This is fine for a small site. With fifty projects it takes days.
 ## Read more
 
 - [AuditAdmin: features and use cases](../apps/auditadmin.md)
+- [Show which projects a user can access](show-which-jira-projects-a-user-can-access.md)
+- [Find where a Jira group is used](find-where-a-jira-group-is-used.md)
+- [Export project members with their roles](export-jira-project-members-and-roles.md)
 - [Offboarding checklist for Jira admins](https://moy-apps.com/blog/jira-user-left-company-offboarding-admin-checklist?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 
 MOY Apps makes this app.

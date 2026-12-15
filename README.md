@@ -1,21 +1,106 @@
 # Jira and Confluence apps by MOY Apps
 
-What each of our 12 apps for Jira, Jira Service Management and Confluence does, who it is for, and how to use it. Every page has step-by-step use cases and material you can copy: AQL and JQL queries, regex patterns, CSV files and checklists. It also says when you do not need an app.
+What each of our 12 apps for Jira, Jira Service Management and Confluence does, who it is for, and how to use it. Every app page has several use cases with screenshots and material you can copy: AQL and JQL queries, regex patterns, CSV files and checklists. It also says when you do not need an app.
 
 ## What do you want to do?
 
-| Task | Result |
-| --- | --- |
-| [Show employees which laptop and licences they have](use-cases/show-employees-their-assets.md) | Employees and customers see their own equipment in Jira or on the portal |
-| [Run a yearly inventory with QR codes](use-cases/asset-inventory-with-qr-codes.md) | Count equipment with a phone and get a list of what is missing |
-| [Plan licence and warranty renewals](use-cases/plan-licence-and-warranty-renewals.md) | See what expires in the next 30, 60 and 90 days |
-| [Run a Jira access review](use-cases/jira-access-review.md) | Who has access to what, with a file for the auditor |
-| [Change one scheme in many Jira projects](use-cases/bulk-change-jira-schemes.md) | Roll out a permission, workflow or notification scheme |
-| [Check the format of a Jira field](use-cases/validate-jira-field-format.md) | Invoice numbers, asset tags and IBANs in one format |
-| [Let teams manage components without admin rights](use-cases/manage-components-without-admin.md) | Component owners work on their own, admins keep the settings |
-| [Understand Jira automation rules you did not write](use-cases/understand-jira-automation-rules.md) | Find out which rule starts which before you change something |
-| [Show SLAs on the customer portal](use-cases/show-sla-to-customers.md) | Customers see when they will get an answer |
-| [Measure whether your documentation helps](use-cases/confluence-page-feedback.md) | Star ratings on Confluence pages, also without a login |
+48 step-by-step guides, grouped by the problem they solve. Each one says first what plain Jira or Confluence can do, then how the app does it.
+
+### Jira Assets: dashboards, renewals, My Assets
+
+- [Find missing owners, serial numbers and duplicates in Jira Assets](use-cases/data-quality-before-asset-audit.md)
+- [Find licences with more users than seats in Jira Assets](use-cases/licence-seats-over-allocated.md)
+- [Plan licence and warranty renewals](use-cases/plan-licence-and-warranty-renewals.md)
+- [Save an Assets search and export it to CSV](use-cases/save-and-export-assets-searches.md)
+- [Build a service health dashboard from Jira Assets](use-cases/service-health-dashboard-from-assets.md)
+- [Show employees which laptop and licences they have](use-cases/show-employees-their-assets.md)
+- App: [Assets Gadgets](apps/assets-gadgets.md)
+
+### Many Jira projects at once
+
+- [Change one scheme in many Jira projects](use-cases/bulk-change-jira-schemes.md)
+- [How to bulk rename Jira schemes, screens and filters with a naming rule](use-cases/bulk-rename-jira-schemes-with-a-naming-rule.md)
+- [How to change the workflow scheme of Jira projects that have issues](use-cases/change-jira-workflow-scheme-with-status-mapping.md)
+- [How to change the project lead in many Jira projects at once](use-cases/change-project-lead-in-many-jira-projects.md)
+- [How to copy a Jira project configuration to existing projects](use-cases/copy-jira-project-configuration-to-existing-projects.md)
+- [Hand over a leaver's Jira filters, dashboards and project lead roles](use-cases/jira-offboarding-filters-dashboards-project-lead.md)
+- App: [Bulker](apps/bulker.md)
+
+### Custom field formats, secrets and lists
+
+- [Create a cascading select list with three or more levels in Jira](use-cases/cascading-select-list-with-three-levels-in-jira.md)
+- [Hide a sensitive value on a Jira work item](use-cases/hide-a-sensitive-value-on-a-jira-work-item.md)
+- [Prevent duplicate contract IDs or serial numbers in Jira](use-cases/prevent-duplicate-contract-ids-in-jira.md)
+- [Use color fields in Jira to keep brand colors consistent](use-cases/use-color-fields-in-jira.md)
+- [Check the format of a Jira field](use-cases/validate-jira-field-format.md)
+- App: [RegEx Custom Fields](apps/regex-custom-fields.md)
+
+### Components and versions
+
+- [Create Jira components and versions with automation rules](use-cases/create-jira-versions-and-components-with-automation.md)
+- [Import Jira components from a CSV file](use-cases/import-jira-components-from-csv.md)
+- [Let teams manage components without admin rights](use-cases/manage-components-without-admin.md)
+- [Give every new Jira project the same components and versions](use-cases/standard-components-and-versions-for-new-jira-projects.md)
+- App: [Components, Versions & Releases Manager](apps/component-version-manager.md)
+
+### Access and permissions
+
+- [Export the members of a Jira project with their roles](use-cases/export-jira-project-members-and-roles.md)
+- [Find where a Jira group is used before you delete it](use-cases/find-where-a-jira-group-is-used.md)
+- [Run a Jira access review](use-cases/jira-access-review.md)
+- [Show which projects a Jira user can access](use-cases/show-which-jira-projects-a-user-can-access.md)
+- App: [AuditAdmin](apps/auditadmin.md)
+
+### Jira automation rules and their cost
+
+- [Find duplicate Jira automation rules](use-cases/find-duplicate-jira-automation-rules.md)
+- [Find a Jira automation loop](use-cases/find-jira-automation-loop.md)
+- [Find Jira automation rules that waste steps](use-cases/find-jira-automation-rules-that-waste-steps.md)
+- [Find which Jira automation rules create work items in your project](use-cases/find-rules-that-create-work-items-in-your-project.md)
+- [Why a Jira automation rule does not start after another rule](use-cases/jira-automation-rule-not-triggering.md)
+- [Understand Jira automation rules you did not write](use-cases/understand-jira-automation-rules.md)
+- App: [Automation Map](apps/automation-map.md)
+
+### Physical asset inventory
+
+- [Run a yearly inventory with QR codes](use-cases/asset-inventory-with-qr-codes.md)
+- [Audit the assets of one office or location in Jira](use-cases/audit-assets-in-one-location.md)
+- [Create asset audits automatically with a Jira Automation rule](use-cases/automate-asset-audits-with-jira-automation.md)
+- [Collect asset inventory evidence for ISO 27001 or SOC 2](use-cases/iso-27001-soc-2-asset-inventory-evidence.md)
+- App: [Scannix](apps/scannix.md)
+
+### Customer portal
+
+- [Let customers edit their request on the Jira Service Management portal](use-cases/let-customers-edit-their-portal-request.md)
+- [Show the customer SLA on a linked Jira work item](use-cases/show-linked-sla-to-developers.md)
+- [Show SLAs on the customer portal](use-cases/show-sla-to-customers.md)
+- App: [Portal Suite](apps/portal-suite.md)
+
+### Entity properties
+
+- [Shift Jira deadlines by the time a work item was blocked](use-cases/shift-jira-deadlines-by-blocked-time.md)
+- [Store a value on a Jira work item for automation](use-cases/store-a-value-on-a-jira-work-item-for-automation.md)
+- App: [UPEJ](apps/universal-properties-editor.md)
+
+### Confluence page ratings
+
+- [Measure whether your documentation helps](use-cases/confluence-page-feedback.md)
+- [Let anonymous visitors rate your Confluence pages](use-cases/rate-confluence-pages-anonymous-visitors.md)
+- [Find the weakest pages of a Confluence knowledge base](use-cases/review-confluence-knowledge-base-by-rating.md)
+- App: [Feedback for Confluence](apps/feedback-for-confluence.md)
+
+### Jira licence counts
+
+- [Let finance see Jira licence numbers without admin rights](use-cases/let-finance-see-jira-licence-numbers.md)
+- [Set a warning level for your Jira licences](use-cases/set-warning-levels-for-jira-licences.md)
+- [Show Jira licence counts on a team dashboard](use-cases/show-jira-licence-count-on-a-dashboard.md)
+- App: [Licenses Tracker](apps/licenses-tracker.md)
+
+### AI coding agents in Jira
+
+- [Find the AI coding agent that waits for permission](use-cases/find-the-ai-agent-waiting-for-permission-in-jira.md)
+- [Link AI coding agent sessions to Jira issues](use-cases/link-ai-agent-sessions-to-jira-issues.md)
+- App: [Agent Office](apps/agent-office.md)
 
 ## All apps
 

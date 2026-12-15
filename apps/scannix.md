@@ -37,19 +37,45 @@ Scannix is a stocktaking app for Jira Assets. You plan an inventory in Jira, you
 
 ### Count all IT equipment once a year
 
-Create an audit, choose the object types, pick the people, click **Resolve scope** and **Start audit**. Staff scan and press **Send**. At the end, close the audit and download the report.
+In Jira, open **Apps > Scannix - Asset Inventory Audits for Jira** and click **Create audit**. Choose the object schemas and object types, pick the people who will scan, then click **Resolve scope** and **Start audit**. Staff open **Audit > Select audit** on the iPhone, scan and press **Send**. At the end, close the audit and download the report. Step by step: [yearly inventory with QR codes](../use-cases/asset-inventory-with-qr-codes.md).
+
+![Scannix new audit form in Jira with object schemes, object types, Scope AQL and a Resolve scope button](../images/scannix/jira-new-audit.png)
+*Create an audit: schemas, object types and an optional AQL scope.*
 
 ### Count one office at a time
 
-Use the location in the scope: each office gets its own audit and its own report.
+Enter the location in **Scope AQL**, click **Validate AQL**, and assign the person who works in that office. Each office gets its own audit, its own status in the audit list and its own report. Details and queries: [audit the assets of one location](../use-cases/audit-assets-in-one-location.md).
+
+![Scannix audit list in Jira with Draft, Active and Closed audits, object counts, schemas and assignees](../images/scannix/jira-audit-list.png)
+*One audit per office, with status, object count and assignees.*
 
 ### Check returned equipment at offboarding
 
-Create an audit with the devices of one person and scan them at handover. Whatever is not scanned was not returned.
+Create an audit whose scope is the devices of one person, for example `Owner = "Jane Doe"`, and scan them at handover. After the scan, the phone can show the object attributes, if you allow it. Whatever stays unscanned was not returned.
+
+![Asset details screen in the Scannix iPhone app with the scan time and attributes of one laptop](../images/scannix/asset-details-framed.png)
+*After a scan the phone shows the object and its attributes.*
 
 ### Repeat the inventory every quarter
 
-Save the audit as a template and create the next one from a scheduled automation rule.
+Save the audit as a template. Then add a scheduled Jira Automation rule with the action **Scannix: Create audit from template**. A second action, **Scannix: Set audit status**, starts or closes an audit. Details: [create audits with a Jira Automation rule](../use-cases/automate-asset-audits-with-jira-automation.md).
+
+![Jira Automation rule with a weekly schedule and the action Scannix: Create audit from template](../images/scannix/jira-automation.png)
+*A scheduled rule creates the next audit from a template.*
+
+### Collect evidence for ISO 27001 or SOC 2
+
+Each scan is recorded with the object, the person and the time, and the report exports to CSV. A series of dated audits shows an auditor that the inventory was checked on schedule. Scannix helps you collect the evidence, it does not certify you. See [asset inventory evidence for ISO 27001 and SOC 2](../use-cases/iso-27001-soc-2-asset-inventory-evidence.md).
+
+![Scannix audit report in Jira listing objects with scan time and the person who scanned them](../images/scannix/jira-audit-report.png)
+*The audit report lists who scanned each object and when.*
+
+### Check one device in a storeroom
+
+Under **Configure > Free scan**, tick **Allow free scan in the mobile app** and choose the schemas that may be scanned. A technician then selects **Free Scan** on the phone, scans a device and sees its data. The options **Update scanned date on free scan** and **Show object data in free scan** control what happens next.
+
+![Free scan tab of the Scannix mobile scan settings with the allowed schemas and two options for the scanned date and object data](../images/scannix/jira-scan-settings.png)
+*Free scan settings: which schemas may be scanned and what the phone shows.*
 
 ## Ready to use
 
@@ -96,5 +122,8 @@ Up to 10,000.
 - [SOC 2 asset inventory evidence](https://moy-apps.com/blog/soc-2-asset-inventory-evidence?utm_source=github&utm_medium=referral&utm_campaign=moy-apps-catalog)
 - [App Store](https://apps.apple.com/us/app/scannix-assets-inventory-jira/id6784275393)
 - [Use case: yearly inventory with QR codes](../use-cases/asset-inventory-with-qr-codes.md)
+- [Use case: audit the assets of one location](../use-cases/audit-assets-in-one-location.md)
+- [Use case: create audits with a Jira Automation rule](../use-cases/automate-asset-audits-with-jira-automation.md)
+- [Use case: asset inventory evidence for ISO 27001 and SOC 2](../use-cases/iso-27001-soc-2-asset-inventory-evidence.md)
 
 MOY Apps makes this app. Questions: [support portal](https://moy-apps.atlassian.net/servicedesk/customer/portal/2). Need something the app does not do? We also build [custom Atlassian apps](../services/custom-development.md). Atlassian, Jira and Confluence are trademarks of Atlassian.
